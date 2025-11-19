@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Sump Pump Water Monitor</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 60px;
+    }
+    #statusBox {
+      margin: 40px auto;
+      padding: 40px;
+      width: 60%;
+      border-radius: 20px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Sump Pump Water Level Monitor</h1>
+  <div id="statusBox">Loading...</div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"></script>
+
+  <script>
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyB6d3-Mjs_4WOUCB5jBcMv_sqaKnsLFHf0",
+      authDomain: "sump-pump-alarm.firebaseapp.com",
+      databaseURL: "https://sump-pump-alarm-default-rtdb.firebaseio.com",
+      projectId: "sump-pump-alarm",
+      storageBucket: "sump-pump-alarm.firebasestorage.app",
+      messagingSenderId: "1087806066838",
+      appId: "1:1087806066838:web:5d18ff161bb24fbd0eb2b7"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const statusBox = document.getElementById("statusBox");
+
+    // Read water sensor in real time
+    db.ref("waterSensor/value").on("value", (snapshot) => {
+      const val = snapshot.val();
+      if (val === 1) {
+        statusBox.style.background = "green";
+        statusBox.textContent = "WATER DETECTED";
+      } else {
+        statusBox.style.background = "red";
+        statusBox.textContent = "NO WATER";
+      }
+    });
+  </script>
+</body>
+</html>
